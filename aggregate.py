@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import seaborn as sns
 
 df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
 
@@ -13,7 +14,8 @@ print(region_revenue)
 
 # Create a bar chart to compare revenue across regions.
 plt.figure(figsize=(8, 5))
-plt.bar(region_revenue["region"], region_revenue["revenue"], color="steelblue")
+# Exercise 5 Seaborn version
+sns.barplot(data=region_revenue, x="region", y="revenue", color="steelblue")
 plt.title("Total Revenue by Region")
 plt.xlabel("Region")
 plt.ylabel("Revenue ($)")
@@ -23,6 +25,9 @@ plt.close()
 
 # The South had the highest revenue at $605,454.95,
 # while the East had the lowest at $308,161.67.
+
+# I noticed that Seaborn makes the bars a slightly lighter
+# shade of blue, but the data shown is still the same.
 
 # Exercise 2
 
@@ -98,3 +103,21 @@ plt.close()
 
 # Paper sold the most at 8,516 unites, while Appliances
 # sold the least at 752 units.
+
+# Exercise 6
+
+# Find the total revenue and number of orders for each region.
+region_summary = df.groupby("region").agg(
+    total_revenue=("revenue", "sum"),
+    order_count=("revenue", "count")
+).reset_index()
+
+# Find the average amount spent per order in each region.
+region_summary["average_order_value"] = (
+    region_summary["total_revenue"] / region_summary["order_count"]
+).round(2)
+
+print(region_summary)
+
+# The South had the most orders at 1,465, but the North
+# had the highest average order value at $454.00.
