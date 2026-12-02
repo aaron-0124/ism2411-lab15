@@ -55,3 +55,46 @@ print("Percentage above average:", round(percent_above, 2))
 
 # December had the highest revenue at $199,684.11,
 # which was 26.48% higher than the monthly average.
+
+# Exercise 3
+
+# Create a histogram to show how order sizes are spread out.
+plt.figure(figsize=(8, 5))
+plt.hist(df["revenue"], bins=20, color="steelblue", edgecolor="black")
+plt.title("Order Size Distribution")
+plt.xlabel("Order Size ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png")
+plt.close()
+
+# Find the average and median order size.
+print("Mean order size:", round(df["revenue"].mean(), 2))
+print("Median order size:", round(df["revenue"].median(), 2))
+
+# The data is skewed to the right since the average order size
+# is $409.32 and the median is only $144.99. This shows that
+# some larger orders are causing the average to be much higher.
+
+# Exercise 4
+
+# Which product category sells the most?
+
+category_sales = df.groupby("product_category")["quantity_sold"].sum().reset_index()
+category_sales = category_sales.sort_values("quantity_sold", ascending=False)
+
+print(category_sales)
+
+# I chose a bar chart because it makes it easier to see
+# which product category sold the most units.
+plt.figure(figsize=(8, 5))
+plt.bar(category_sales["product_category"], category_sales["quantity_sold"], color="orange")
+plt.title("Total Units Sold by Product Category")
+plt.xlabel("Product Category")
+plt.ylabel("Units Sold")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png")
+plt.close()
+
+# Paper sold the most at 8,516 unites, while Appliances
+# sold the least at 752 units.
